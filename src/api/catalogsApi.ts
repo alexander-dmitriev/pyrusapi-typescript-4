@@ -11,7 +11,7 @@ import {
     SyncCatalogRequestApi,
 } from "../requests/syncCatalogRequest";
 import {SyncCatalogResponse} from "../responses/syncCatalogResponse";
-import {prepareHeadersForCatalogApiRequest} from "../helpers/functions";
+import {prepareHeadersForCatalogApiRequest, toJson} from "../helpers/functions";
 
 export class CatalogsApi extends BaseApi {
     protected _moduleSubPath = Endpoints.Catalogs;
@@ -34,7 +34,7 @@ export class CatalogsApi extends BaseApi {
         return await this.fetchApi<CatalogResponse>(
             await this.getModulePath(),
             "PUT",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 
@@ -56,7 +56,7 @@ export class CatalogsApi extends BaseApi {
         return await this.fetchApi<SyncCatalogResponse>(
             (await this.getModulePath()) + `/${request.id}`,
             "POST",
-            JSON.stringify(apiRequest),
+            toJson(apiRequest),
         );
     }
 
@@ -72,7 +72,7 @@ export class CatalogsApi extends BaseApi {
         return await this.fetchApi<UpdateCatalogResponse>(
             (await this.getModulePath()) + `/${request.id}/diff`,
             "POST",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 }

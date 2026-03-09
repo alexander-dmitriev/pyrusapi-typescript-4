@@ -9,20 +9,21 @@ export interface BaseApiParams {
     token?: string;
     settings?: Settings;
     authRequest?: Promise<AuthResponse>;
+    timeoutMs?: number;
 }
 
 export abstract class BaseApi {
     protected _token: string;
     protected _settings: Settings;
-    protected _authRequest: Promise<AuthResponse> = null;
+    protected _authRequest: Promise<AuthResponse> | null = null;
     protected _moduleSubPath: string = "";
+    protected _timeoutMs: number | undefined;
 
-    protected constructor({token, authRequest, settings}: BaseApiParams) {
+    protected constructor({token, authRequest, settings, timeoutMs}: BaseApiParams) {
         if (token) this._token = token;
         if (authRequest) this._authRequest = authRequest;
-        if (settings) {
-            this._settings = settings;
-        }
+        if (settings) this._settings = settings;
+        if (timeoutMs !== undefined) this._timeoutMs = timeoutMs;
     }
 
     protected async loginDone() {
@@ -51,16 +52,30 @@ export abstract class BaseApi {
         method: HTTPMethod,
         body?: BodyInit,
         headersOverride?: HeadersInit,
+        signal?: AbortSignal,
     ) {
         await this.loginDone();
 
-        const resp = await fetch(url, {
-            method: method,
-            headers: headersOverride || (await this.defaultHeaders()),
-            body: body,
-        });
+        const controller =
+            this._timeoutMs !== undefined
+                ? new AbortController()
+                : undefined;
+        const timeoutId =
+            controller && this._timeoutMs !== undefined
+                ? setTimeout(() => controller.abort(), this._timeoutMs)
+                : undefined;
 
-        return (await this._checkResponse(resp)) as T;
+        try {
+            const resp = await fetch(url, {
+                method: method,
+                headers: headersOverride || (await this.defaultHeaders()),
+                body: body,
+                signal: signal ?? controller?.signal,
+            });
+            return (await this._checkResponse(resp)) as T;
+        } finally {
+            clearTimeout(timeoutId);
+        }
     }
 
     protected async _checkResponse(resp: Response) {

@@ -48,7 +48,7 @@ export class PyrusApiClient extends BaseApi {
             ? PyrusApiClient.extendDefaults(settings)
             : defaults;
 
-        super({settings: currentSettings});
+        super({settings: currentSettings, timeoutMs: currentSettings.timeoutMs});
         if (typeof auth === "string") this._token = auth;
         else this._authRequest = this._authenticateClient(auth);
     }
@@ -66,7 +66,7 @@ export class PyrusApiClient extends BaseApi {
 
     private static extendDefaults(settings: Settings) {
         const extendedSettings = {...defaults, ...settings};
-        const needTrimKeys: (keyof Settings)[] = [
+        const needTrimKeys: ("apiUrl" | "authUrl" | "filesUrl")[] = [
             "apiUrl",
             "authUrl",
             "filesUrl",
@@ -83,6 +83,7 @@ export class PyrusApiClient extends BaseApi {
             authRequest: this._authRequest,
             token: this._token,
             settings: this._settings,
+            timeoutMs: this._timeoutMs,
         };
     }
 

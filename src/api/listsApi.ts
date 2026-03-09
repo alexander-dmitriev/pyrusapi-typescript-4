@@ -1,7 +1,7 @@
 import {BaseApi} from "./baseApi";
 import {Endpoints} from "../settings/endpoints";
 import {ListsResponse} from "../responses/listsResponse";
-import {toSearchParams} from "../helpers/functions";
+import {toJson, toSearchParams} from "../helpers/functions";
 import {TaskListRequest} from "../requests/taskListRequest";
 import {TaskListResponse} from "../responses/taskListResponse";
 import {InboxRequest} from "../requests/inboxRequest";
@@ -49,7 +49,7 @@ export class ListsApi extends BaseApi {
         return await this.fetchApi<PlainListResponse>(
             await this.getModulePath(),
             "PUT",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 
@@ -64,7 +64,7 @@ export class ListsApi extends BaseApi {
         return await this.fetchApi<void>(
             (await this.getModulePath()) + `/${request.id}`,
             "DELETE",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 
@@ -72,7 +72,7 @@ export class ListsApi extends BaseApi {
         return await this.fetchApi<PlainListResponse>(
             (await this.getModulePath()) + `/${request.id}`,
             "POST",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 }

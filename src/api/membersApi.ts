@@ -5,7 +5,7 @@ import {MembersResponse} from "../responses/membersResponse";
 import {MemberResponse} from "../responses/memberResponse";
 import {CreateMemberRequest} from "../requests/createMemberRequest";
 import {UpdateMemberRequest} from "../requests/updateMemberRequest";
-import {toSearchParams} from "../helpers/functions";
+import {toJson, toSearchParams} from "../helpers/functions";
 import {GetAllRequest} from "../requests/getAllRequest";
 
 export class MembersApi extends BaseApi {
@@ -20,7 +20,7 @@ export class MembersApi extends BaseApi {
         return await this.fetchApi<MemberResponse>(
             await this.getModulePath(),
             "POST",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 
@@ -44,7 +44,7 @@ export class MembersApi extends BaseApi {
         return await this.fetchApi<MemberResponse>(
             (await this.getModulePath()) + `/${request.id}`,
             "PUT",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 

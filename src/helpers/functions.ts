@@ -27,48 +27,55 @@ export function toSearchParams(request: object): string {
     );
 }
 
-export function extractDates(key: string, value: any) {
+export function extractDates(key: string, value: unknown): unknown {
     // if Field
-    if (value instanceof Object && value.type && value.value) {
-        if (allDateAndTimeFieldTypes.includes(value.type)) {
-            value.value = new Date(value.value);
+    if (value instanceof Object && "type" in value && "value" in value) {
+        const field = value as {type: unknown; value: unknown};
+        if (
+            typeof field.type === "string" &&
+            (allDateAndTimeFieldTypes as string[]).includes(field.type)
+        ) {
+            field.value = new Date(field.value as string);
         }
         return value;
     }
     if (allDateAndTimeResponseKeys.includes(key)) {
-        value = value && new Date(value);
+        return value ? new Date(value as string) : value;
     }
 
     return value;
 }
 
-export function packDates(key: string, value: any) {
+export function packDates(key: string, value: unknown): unknown {
     if (dateRequestKeys.includes(key)) {
-        return value && toDateString(value);
+        return value ? toDateString(value as Date | string) : value;
     }
     if (dateTimeRequestKeys.includes(key)) {
-        return value && toDateTimeString(value);
+        return value ? toDateTimeString(value as Date | string) : value;
     }
     // if Field
-    if (value instanceof Object && value.type && value.value) {
-        if (dateTimeFieldTypes.includes(value.type)) {
-            value.value = toDateTimeString(value.value);
-            return value;
-        }
-        if (dateFieldTypes.includes(value.type)) {
-            value.value = toDateString(value.value);
-            return value;
+    if (value instanceof Object && "type" in value && "value" in value) {
+        const field = value as {type: unknown; value: unknown};
+        if (typeof field.type === "string") {
+            if ((dateTimeFieldTypes as string[]).includes(field.type)) {
+                field.value = toDateTimeString(field.value as Date | string);
+                return value;
+            }
+            if ((dateFieldTypes as string[]).includes(field.type)) {
+                field.value = toDateString(field.value as Date | string);
+                return value;
+            }
         }
     }
 
     return value;
 }
 
-export function toJson(obj: any): string {
+export function toJson(obj: unknown): string {
     return JSON.stringify(obj, packDates);
 }
 
-export function fromJson<T = any>(str: string): T {
+export function fromJson<T = unknown>(str: string): T {
     return JSON.parse(str, extractDates) as T;
 }
 

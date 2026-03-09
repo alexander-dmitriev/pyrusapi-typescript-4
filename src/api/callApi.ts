@@ -3,6 +3,7 @@ import {Endpoints} from "../settings/endpoints";
 import {CallRequest} from "../requests/callRequest";
 import {CallResponse} from "../responses/callResponse";
 import {AttachCallRecordRequest} from "../requests/attachCallRecordRequest";
+import {toJson} from "../helpers/functions";
 
 export class CallApi extends BaseApi {
     protected _moduleSubPath = Endpoints.Integrations;
@@ -11,7 +12,7 @@ export class CallApi extends BaseApi {
         return await this.fetchApi<CallResponse>(
             (await this.getModulePath()) + Endpoints.Call,
             "POST",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 
@@ -19,7 +20,7 @@ export class CallApi extends BaseApi {
         return await this.fetchApi<void>(
             (await this.getModulePath()) + Endpoints.AttachCallRecord,
             "POST",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 }

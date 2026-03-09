@@ -5,6 +5,7 @@ import {ById} from "../helpers/types";
 import {AnnouncementResponse} from "../responses/announcementResponse";
 import {AnnouncementRequest} from "../requests/announcementRequest";
 import {AnnouncementCommentRequest} from "../requests/announcementCommentRequest";
+import {toJson} from "../helpers/functions";
 
 export class AnnouncementsApi extends BaseApi {
     protected _moduleSubPath = Endpoints.Announcements;
@@ -27,7 +28,7 @@ export class AnnouncementsApi extends BaseApi {
         return await this.fetchApi<AnnouncementResponse>(
             await this.getModulePath(),
             "POST",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 
@@ -37,7 +38,7 @@ export class AnnouncementsApi extends BaseApi {
                 `/${id}` +
                 Endpoints.AnnouncementComments,
             "POST",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 }

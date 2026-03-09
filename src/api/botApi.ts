@@ -5,7 +5,7 @@ import {BotResponse} from "../responses/botResponse";
 import {BotsResponse} from "../responses/botsResponse";
 import {UpdateBotRequest} from "../requests/updateBotRequest";
 import {DeleteBotRequest} from "../requests/deleteBotRequest";
-import {toSearchParams} from "../helpers/functions";
+import {toJson, toSearchParams} from "../helpers/functions";
 import {GetAllRequest} from "../requests/getAllRequest";
 
 export class BotApi extends BaseApi {
@@ -15,7 +15,7 @@ export class BotApi extends BaseApi {
         return await this.fetchApi<BotResponse>(
             await this.getModulePath(),
             "POST",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 
@@ -32,7 +32,7 @@ export class BotApi extends BaseApi {
         return await this.fetchApi<BotResponse>(
             (await this.getModulePath()) + `/${request.id}`,
             "PUT",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 
@@ -40,7 +40,7 @@ export class BotApi extends BaseApi {
         return await this.fetchApi<BotResponse>(
             (await this.getModulePath()) + `/${request.id}`,
             "DELETE",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 }

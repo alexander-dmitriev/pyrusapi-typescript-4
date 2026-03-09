@@ -57,7 +57,7 @@ export class FormsApi extends BaseApi {
                 `/${id}` +
                 Endpoints.FormsPermissions,
             "POST",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 }

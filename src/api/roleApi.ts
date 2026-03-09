@@ -6,7 +6,7 @@ import {RoleResponse} from "../responses/roleResponse";
 import {RolesResponse} from "../responses/rolesResponse";
 import {UpdateRoleRequest} from "../requests/updateRoleRequest";
 import {GetAllRequest} from "../requests/getAllRequest";
-import {toSearchParams} from "../helpers/functions";
+import {toJson, toSearchParams} from "../helpers/functions";
 
 export class RoleApi extends BaseApi {
     protected _moduleSubPath = Endpoints.Roles;
@@ -15,7 +15,7 @@ export class RoleApi extends BaseApi {
         return await this.fetchApi<RoleResponse>(
             await this.getModulePath(),
             "POST",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 
@@ -39,7 +39,7 @@ export class RoleApi extends BaseApi {
         return await this.fetchApi<RoleResponse>(
             (await this.getModulePath()) + `/${request.id}`,
             "PUT",
-            JSON.stringify(request),
+            toJson(request),
         );
     }
 }
