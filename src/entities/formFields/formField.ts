@@ -10,7 +10,7 @@ import {FormFieldFile} from "./formFieldFile";
 import {FormFieldFlag} from "./formFieldFlag";
 import {FormFieldFormLink} from "./formFieldFormLink";
 import {FormFieldMoney} from "./formFieldMoney";
-import {FormFieldMultipleChoice} from "./formFieldMultipleChoice";
+import {FormFieldMultipleChoiceRequest, FormFieldMultipleChoiceResponse} from "./formFieldMultipleChoice";
 import {FormFieldNewFile} from "./formFieldNewFile";
 import {FormFieldNote} from "./formFieldNote";
 import {FormFieldNumber} from "./formFieldNumber";
@@ -19,17 +19,17 @@ import {FormFieldPhone} from "./formFieldPhone";
 import {FormFieldProject} from "./formFieldProject";
 import {FormFieldStatus} from "./formFieldStatus";
 import {FormFieldStep} from "./formFieldStep";
-import {FormFieldTable} from "./formFieldTable";
+import {FormFieldTableRequest, FormFieldTableResponse} from "./formFieldTable";
 import {FormFieldText} from "./formFieldText";
 import {FormFieldTime} from "./formFieldTime";
-import {FormFieldTitle} from "./formFieldTitle";
+import {FormFieldTitleRequest, FormFieldTitleResponse} from "./formFieldTitle";
 import {
     FormFieldIdentifier,
     IdRequired,
     NameRequired,
 } from "../../helpers/types";
 
-export type FormFieldCommon =
+type FormFieldLeaf =
     | FormFieldAuthor
     | FormFieldCatalog
     | FormFieldCheckmark
@@ -42,7 +42,6 @@ export type FormFieldCommon =
     | FormFieldFlag
     | FormFieldFormLink
     | FormFieldMoney
-    | FormFieldMultipleChoice
     | FormFieldNewFile
     | FormFieldNote
     | FormFieldNumber
@@ -51,13 +50,26 @@ export type FormFieldCommon =
     | FormFieldProject
     | FormFieldStatus
     | FormFieldStep
-    | FormFieldTable
     | FormFieldText
-    | FormFieldTime
-    | FormFieldTitle;
+    | FormFieldTime;
+
+export type FormFieldCommonRequest =
+    | FormFieldLeaf
+    | FormFieldMultipleChoiceRequest
+    | FormFieldTableRequest
+    | FormFieldTitleRequest;
+
+export type FormFieldCommonResponse =
+    | FormFieldLeaf
+    | FormFieldMultipleChoiceResponse
+    | FormFieldTableResponse
+    | FormFieldTitleResponse;
+
+/** @deprecated Use FormFieldCommonRequest or FormFieldCommonResponse */
+export type FormFieldCommon = FormFieldCommonRequest | FormFieldCommonResponse;
 
 type IdAndNameRequired = IdRequired & NameRequired;
 
-export type FormField = FormFieldCommon & IdAndNameRequired;
+export type FormField = FormFieldCommonResponse & IdAndNameRequired;
 
-export type FormFieldIdentified = FormFieldCommon & FormFieldIdentifier;
+export type FormFieldIdentified = FormFieldCommonRequest & FormFieldIdentifier;

@@ -1,14 +1,29 @@
 import {FormFieldBase} from "./formFieldBase";
 import {FormFieldType} from "../../enums/formFieldType";
 import {Checkmark} from "../../enums/checkmark";
-import {FormFieldCommon} from "./formField";
+import {FormFieldCommonRequest, FormFieldCommonResponse} from "./formField";
 
-export type FormFieldTitle = FormFieldBase & {
-    type?: typeof FormFieldType.Title;
-    value?: Title;
-};
-
-type Title = {
+type TitleBase = {
     checkmark?: Checkmark;
-    fields?: FormFieldCommon[];
 };
+
+type TitleRequest = TitleBase & {
+    fields?: FormFieldCommonRequest[];
+};
+
+type TitleResponse = TitleBase & {
+    fields?: FormFieldCommonResponse[];
+};
+
+export type FormFieldTitleRequest = FormFieldBase & {
+    type?: typeof FormFieldType.Title;
+    value?: TitleRequest;
+};
+
+export type FormFieldTitleResponse = FormFieldBase & {
+    type?: typeof FormFieldType.Title;
+    value?: TitleResponse;
+};
+
+/** @deprecated Use FormFieldTitleRequest or FormFieldTitleResponse */
+export type FormFieldTitle = FormFieldTitleRequest | FormFieldTitleResponse;
